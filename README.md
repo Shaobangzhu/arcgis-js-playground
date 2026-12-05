@@ -1,6 +1,6 @@
 # ArcGIS JavaScript Playground
 
-A structured, hands-on learning environment for preparing for an Esri Application Developer – JavaScript role. The aim is to build understanding through small experiments with the ArcGIS Maps SDK for JavaScript, rather than to reproduce tutorials or ship a production application.
+A personal learning playground for the ArcGIS Maps SDK for JavaScript Associate 2026 certification and the Esri TypeScript Software Development Engineer II — ArcGIS Business Analyst interview. The playground starts with zero implemented tutorials.
 
 ## Technology
 
@@ -15,11 +15,11 @@ A structured, hands-on learning environment for preparing for an Esri Applicatio
 ## Getting started
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-The initial scaffold does not need credentials. If a later lab uses a secured ArcGIS service, copy `.env.example` to `.env` and provide the appropriate value without committing it.
+The homepage runs without credentials. If a future exercise uses a secured ArcGIS service, copy `.env.example` to `.env` and provide the appropriate value without committing it.
 
 ## Scripts
 
@@ -43,23 +43,16 @@ For the first local Playwright run, install its browser with `npx playwright ins
 3. 2D visualization
 4. Cartography and renderers
 5. Queries and spatial analysis
-6. 3D with `SceneView`
+6. 3D with `<arcgis-scene>`
 7. Terrain and elevation
 8. ArcGIS Online, `WebMap`, and `WebScene`
 9. Experience Builder
 10. WebGL
 11. Interview preparation
 
-## Initial labs
+## ArcGIS SDK integration
 
-| Lab | Focus | Status |
-| --- | --- | --- |
-| 01 — Hello Map | `Map`, `MapView`, basemaps, lifecycle | Planned |
-| 02 — Graphics & Geometries | geometries, `Graphic`, `GraphicsLayer`, symbols | Planned |
-| 03 — Feature Layer | attributes, popups, renderer basics | Planned |
-| 04 — MapView vs SceneView | shared `Map` model and 2D/3D | Planned |
-
-Each route is deliberately a small shell with objectives and implementation TODOs. Adding a lab generally means adding its component, one metadata entry in `src/data/labs.ts`, and a route in `src/app/routes.tsx`.
+When adding a map or scene, import the custom elements that the page uses from `@arcgis/map-components/components/` and give their container an explicit height. The npm components load their ArcGIS and Calcite styles. Use React 19 component events such as `onarcgisViewReadyChange` and add `@arcgis/map-components/types/react` when introducing the first ArcGIS element in TSX. Follow [Esri’s React integration guide](https://developers.arcgis.com/javascript/latest/react/).
 
 ## Interview Focus
 
@@ -74,4 +67,4 @@ The goal is not simply to reproduce ArcGIS tutorials. For each experiment, pract
 
 ## Notes and future work
 
-Use [docs](docs/) for concise personal notes and questions as each lab develops. Experience Builder Developer Edition remains separate in [experience-builder](experience-builder/README.md), because it has its own runtime and development environment.
+Use [docs](docs/) for personal study notes and interview questions. Experience Builder Developer Edition has its own runtime and development environment in [experience-builder](experience-builder/README.md).

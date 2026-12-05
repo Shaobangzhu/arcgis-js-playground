@@ -1,16 +1,12 @@
 import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
 import { HomePage } from "./HomePage";
 
 describe("HomePage", () => {
-  it("shows the playground heading and initial labs", () => {
-    render(
-      <MemoryRouter>
-        <HomePage />
-      </MemoryRouter>,
-    );
+  it("shows the playground heading and tutorial empty state", () => {
+    render(<HomePage />);
 
     expect(screen.getByRole("heading", { name: "ArcGIS JavaScript Playground" })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /open lab/i })).toHaveLength(4);
+    expect(screen.getByText("No tutorials have been implemented yet.")).toBeInTheDocument();
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 });

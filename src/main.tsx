@@ -1,7 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router-dom";
-import "@arcgis/core/assets/esri/themes/light/main.css";
 import "./styles/global.css";
 import { router } from "./app/routes";
 
