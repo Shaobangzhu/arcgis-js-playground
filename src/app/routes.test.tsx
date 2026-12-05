@@ -66,6 +66,16 @@ describe("createAppRoutes", () => {
     expect(() => createAppRoutes([fixtureTutorial, fixtureTutorial])).toThrow("Duplicate tutorial ID S02.");
   });
 
+  it("shows Not Found for a planned tutorial without a registry entry", () => {
+    const router = createMemoryRouter(createAppRoutes([]), {
+      initialEntries: ["/tutorials/s02"],
+    });
+    render(<RouterProvider router={router} />);
+
+    expect(screen.getByRole("heading", { name: "Page not found" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Return to the homepage" })).toHaveAttribute("href", "/");
+  });
+
   it("rejects tutorial IDs assigned to the wrong learning module", () => {
     expect(() => createAppRoutes([{ ...fixtureTutorial, module: "business-analyst" }])).toThrow(
       "Tutorial S02 is outside module business-analyst.",

@@ -1,16 +1,24 @@
-import { expect, test } from "@playwright/test";
+import { expect, test as base } from "@playwright/test";
 
-test("home page shows 0/23 on mobile without external services", async ({ page, baseURL }) => {
+const test = base.extend<{ localRequestsOnly: void }>({
+  localRequestsOnly: [async ({ context, baseURL }, use) => {
+    const externalOrigins = new Set<string>();
+    await context.route("**/*", (route) => {
+      const { origin } = new URL(route.request().url());
+      if (origin === baseURL) {
+        return route.continue();
+      }
+      externalOrigins.add(origin);
+      return route.abort();
+    });
+
+    await use();
+    expect([...externalOrigins], "Unexpected browser request origins").toEqual([]);
+  }, { auto: true }],
+});
+
+test("home page shows 0/23 on mobile without external services", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  const externalRequests: string[] = [];
-  await page.route("**/*", (route) => {
-    const url = new URL(route.request().url());
-    if (url.origin === baseURL) {
-      return route.continue();
-    }
-    externalRequests.push(url.origin);
-    return route.abort();
-  });
   await page.goto("/");
 
   await expect(page).toHaveTitle("ArcGIS JavaScript Playground");
@@ -20,7 +28,6 @@ test("home page shows 0/23 on mobile without external services", async ({ page, 
   await expect(page.getByText("No tutorials have been implemented yet.")).toHaveCount(5);
   await expect(page.getByRole("main").getByRole("link")).toHaveCount(0);
   expect(await page.locator("html").evaluate((root) => root.scrollWidth)).toBe(360);
-  expect(externalRequests).toEqual([]);
 });
 
 const unregisteredPaths = [
@@ -38,6 +45,7 @@ for (const path of unregisteredPaths) {
 
     await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
     await page.getByRole("link", { name: "Return to the homepage" }).click();
+    await expect(page).toHaveURL("/");
     await expect(page.getByRole("heading", { name: "ArcGIS JavaScript Playground" })).toBeVisible();
   });
 }
