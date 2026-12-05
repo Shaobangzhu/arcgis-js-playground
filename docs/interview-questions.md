@@ -12,7 +12,7 @@
 
 ## React integration
 
-- How do you create and destroy a view safely in a React component?
+- How do you handle view readiness, event subscriptions, and cleanup when using ArcGIS web components in React?
 - When would a ref be preferable to React state for an SDK object?
 
 ## Visualization
@@ -22,7 +22,7 @@
 
 ## 3D
 
-- When is a `SceneView` a better fit than a `MapView`?
+- When is an `<arcgis-scene>` a better fit than an `<arcgis-map>`?
 - What costs should you consider before adding 3D data?
 
 ## Performance
@@ -32,7 +32,7 @@
 
 ## Architecture
 
-- How would you keep a prototype understandable as it gains labs?
+- How would you keep the playground understandable as it gains tutorials?
 - How do you decide whether an abstraction is premature?
 
 ## Experience Builder

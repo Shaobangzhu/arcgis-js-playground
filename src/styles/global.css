@@ -10,32 +10,35 @@ body { margin: 0; min-width: 320px; }
 a { color: #075a9c; }
 
 .site-header { background: #13293d; border-bottom: 3px solid #00a9e0; }
-.site-nav { align-items: center; display: flex; justify-content: space-between; margin: 0 auto; max-width: 1120px; min-height: 64px; padding: 0 24px; }
+.site-nav { align-items: center; display: flex; margin: 0 auto; max-width: 1120px; min-height: 64px; padding: 0 24px; }
 .brand { color: #fff; font-weight: 700; text-decoration: none; }
-.nav-link { color: #d6e6f2; text-decoration: none; }
-.page-content { margin: 0 auto; max-width: 1120px; padding: 56px 24px 80px; }
-.hero { border-bottom: 1px solid #d5dde7; margin-bottom: 48px; max-width: 780px; padding-bottom: 40px; }
+.page-content { padding: 56px 24px 80px; }
+.dashboard, .not-found { margin-inline: auto; max-width: 1072px; }
+.hero { max-width: 780px; }
 .eyebrow { color: #50677e; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; margin: 0 0 8px; text-transform: uppercase; }
-h1, h2 { color: #13293d; line-height: 1.15; }
-h1 { font-size: clamp(2.2rem, 5vw, 3.75rem); margin: 0; }
-h2 { font-size: 1.35rem; margin: 0; }
+h1 { color: #13293d; font-size: clamp(2.2rem, 5vw, 3.75rem); line-height: 1.15; margin: 0; }
 .hero__subtitle { color: #3b4d60; font-size: 1.15rem; line-height: 1.6; margin: 20px 0 0; }
-.section-heading { align-items: end; display: flex; gap: 24px; justify-content: space-between; margin-bottom: 20px; }
-.section-heading > p { color: #50677e; margin: 0; }
-.lab-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); }
-.lab-card { background: #fff; border: 1px solid #d5dde7; border-radius: 8px; display: flex; flex-direction: column; min-height: 230px; padding: 22px; }
-.lab-card__meta { color: #50677e; display: flex; font-size: 0.8rem; font-weight: 700; justify-content: space-between; text-transform: capitalize; }
-.status { border-radius: 999px; font-size: 0.7rem; padding: 3px 8px; }
-.status--planned { background: #e8eef5; color: #41566c; }
-.status--in-progress { background: #fff1cf; color: #705200; }
-.status--complete { background: #dff3e9; color: #17663f; }
-.lab-card h2 { font-size: 1.2rem; margin: 20px 0 10px; }
-.lab-card p { color: #506070; line-height: 1.5; margin: 0; }
-.lab-card__link { font-weight: 700; margin-top: auto; padding-top: 20px; text-decoration: none; }
-.lab-page { max-width: 760px; }
-.lab-page > p:not(.eyebrow), .lab-page li { color: #3b4d60; line-height: 1.6; }
-.lab-page h2 { margin-top: 32px; }
-.lab-page ul { padding-left: 22px; }
-.map-placeholder { align-items: center; background: #e9eff5; border: 2px dashed #93a6b8; color: #50677e; display: flex; justify-content: center; margin-top: 28px; min-height: 280px; padding: 24px; text-align: center; }
-.not-found { max-width: 620px; }
-@media (max-width: 560px) { .site-nav, .section-heading { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 14px; } .page-content { padding-top: 40px; } }
+
+.overall-progress { margin: 24px 0 0; }
+.overall-progress strong { color: #13293d; font-size: 1.5rem; }
+.learning-modules {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  margin-top: 32px;
+}
+.learning-module { background: #fff; border: 1px solid #d5dde7; border-radius: 8px; padding: 20px; }
+.learning-module h2 { color: #13293d; font-size: 1.25rem; margin: 0; }
+.module-progress { font-weight: 600; margin: 8px 0 0; }
+.module-empty { color: #3b4d60; margin: 16px 0 0; }
+.tutorial-list { display: grid; gap: 12px; list-style: none; margin: 16px 0 0; padding: 0; }
+.tutorial-card { background: #f7f9fc; border: 1px solid #d5dde7; border-radius: 6px; padding: 14px; }
+.tutorial-card h3 { font-size: 1rem; margin: 0; }
+.tutorial-card p { color: #3b4d60; line-height: 1.5; margin: 8px 0 0; }
+
+.tutorial-header { max-width: 780px; }
+.tutorial-header > p:not(.eyebrow) { line-height: 1.5; }
+.back-link { display: inline-block; margin-bottom: 20px; }
+.tutorial-content { margin-top: 24px; min-width: 0; }
+
+@media (max-width: 560px) { .page-content { padding-top: 40px; } }

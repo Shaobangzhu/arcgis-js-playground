@@ -24,6 +24,21 @@ jobs:
       - run: npm test
       - run: npm run build
 
-# The Playwright smoke test is intentionally local-only for now. Enable it in a
-# separate job later with `npx playwright install --with-deps chromium` when CI
-# browser coverage becomes part of the learning workflow.
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: playwright-failures
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7

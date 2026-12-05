@@ -1,23 +1,49 @@
-import { createBrowserRouter } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { Outlet, type RouteObject } from "react-router-dom";
 import { App } from "./App";
-import { HelloMapLab } from "../labs/01-hello-map/HelloMapLab";
-import { GraphicsGeometriesLab } from "../labs/02-graphics-geometries/GraphicsGeometriesLab";
-import { FeatureLayerLab } from "../labs/03-feature-layer/FeatureLayerLab";
-import { MapViewVsSceneViewLab } from "../labs/04-mapview-vs-sceneview/MapViewVsSceneViewLab";
+import { TutorialLayout } from "../components/TutorialLayout";
+import { tutorialPath, validateTutorialRegistry, type Tutorial } from "../data/tutorialRegistry";
 import { HomePage } from "../pages/HomePage";
 import { NotFoundPage } from "../pages/NotFoundPage";
 
-export const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <App />,
-    children: [
-      { index: true, element: <HomePage /> },
-      { path: "labs/01-hello-map", element: <HelloMapLab /> },
-      { path: "labs/02-graphics-geometries", element: <GraphicsGeometriesLab /> },
-      { path: "labs/03-feature-layer", element: <FeatureLayerLab /> },
-      { path: "labs/04-mapview-vs-sceneview", element: <MapViewVsSceneViewLab /> },
-      { path: "*", element: <NotFoundPage /> },
-    ],
-  },
-]);
+export function createAppRoutes(tutorials: readonly Tutorial[]): RouteObject[] {
+  validateTutorialRegistry(tutorials);
+
+  const tutorialRoutes = tutorials.map((tutorial): RouteObject => {
+    const Implementation = lazy(tutorial.load);
+
+    return {
+      path: tutorialPath(tutorial.id),
+      element: (
+        <TutorialLayout tutorial={tutorial}>
+          <Outlet />
+        </TutorialLayout>
+      ),
+      children: [
+        {
+          index: true,
+          element: (
+            <Suspense fallback={<p role="status">Loading tutorial…</p>}>
+              <Implementation />
+            </Suspense>
+          ),
+          errorElement: (
+            <p role="alert">The tutorial could not be displayed. Reload the page to try again.</p>
+          ),
+        },
+      ],
+    };
+  });
+
+  return [
+    {
+      path: "/",
+      element: <App />,
+      children: [
+        { index: true, element: <HomePage tutorials={tutorials} /> },
+        ...tutorialRoutes,
+        { path: "*", element: <NotFoundPage /> },
+      ],
+    },
+  ];
+}
