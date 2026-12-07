@@ -84,6 +84,37 @@ test("home page reflects the tutorial registry on mobile without external servic
   );
 });
 
+// Verify that the ArcGIS map is not mounted
+// before the user explicitly requests it.
+test("S02 opens without loading external GIS services", async ({ page }) => {
+  await page.goto("/");
+
+  await page.getByRole("link", { name: "S02 · Display a web map" }).click();
+
+  await expect(page).toHaveURL("/tutorials/s02");
+
+  await expect(
+    page.getByRole("heading", { name: "Display a web map" }),
+  ).toBeVisible();
+
+  await expect(
+    page.getByRole("button", { name: "Load web map" }),
+  ).toBeVisible();
+
+  await expect(page.locator("arcgis-map")).toHaveCount(0);
+
+  await expect(
+    page.getByRole("link", { name: "Official tutorial source" }),
+  ).toHaveAttribute(
+    "href",
+    "https://developers.arcgis.com/javascript/latest/tutorials/display-a-web-map/",
+  );
+
+  await page.getByRole("link", { name: "Back to home" }).click();
+
+  await expect(page).toHaveURL("/");
+});
+
 const unregisteredPaths = ["/tutorials/s99"];
 
 for (const path of unregisteredPaths) {

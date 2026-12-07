@@ -4,15 +4,15 @@ A personal, hands-on playground for the ArcGIS Maps SDK for JavaScript Associate
 
 ## Learning progress
 
-**0 of 23 tutorials implemented.** The homepage shows progress from the tutorial registry, which starts empty.
+**1 of 23 tutorials implemented.** The homepage shows progress from the tutorial registry.
 
-| Learning module | Planned |
-| --- | ---: |
-| Maps, Components, and Portal | 7 |
-| Cartography, Query, and Editing | 6 |
-| Geocoding and Geometry | 5 |
-| Authentication and 3D | 2 |
-| Business Analyst | 3 |
+| Learning module                 | Planned |
+| ------------------------------- | ------: |
+| Maps, Components, and Portal    |       7 |
+| Cartography, Query, and Editing |       6 |
+| Geocoding and Geometry          |       5 |
+| Authentication and 3D           |       2 |
+| Business Analyst                |       3 |
 
 See the [learning roadmap](docs/learning-roadmap.md) for the selected IDs.
 
@@ -20,11 +20,11 @@ See the [learning roadmap](docs/learning-roadmap.md) for the selected IDs.
 
 The lockfile resolves React and React DOM 19.3.0, React Router 7.18.4, TypeScript 6.0.3, and Vite 8.3.1. The quality tools include ESLint, Vitest, React Testing Library, Playwright, and GitHub Actions.
 
-| SDK package | Locked version |
-| --- | --- |
-| `@arcgis/core` | `5.2.12` |
-| `@arcgis/map-components` | `5.2.12` |
-| `@esri/calcite-components` | `5.2.2` |
+| SDK package                | Locked version |
+| -------------------------- | -------------- |
+| `@arcgis/core`             | `5.2.12`       |
+| `@arcgis/map-components`   | `5.2.12`       |
+| `@esri/calcite-components` | `5.2.2`        |
 
 ## Getting started
 
@@ -39,17 +39,17 @@ The homepage runs without an ArcGIS account, credentials, or live GIS services.
 
 ## Development and validation
 
-| Command | Purpose |
-| --- | --- |
-| `npm ci` | Install the locked dependency tree |
-| `npm run dev` | Start the local Vite server |
-| `npm run lint` | Run ESLint |
-| `npm run typecheck` | Check TypeScript |
-| `npm test` | Run Vitest once |
-| `npm run test:watch` | Run Vitest in watch mode |
-| `npm run build` | Type-check and build the application |
-| `npm run preview` | Serve the production build locally |
-| `npm run test:e2e` | Run the Playwright Chromium suite |
+| Command              | Purpose                              |
+| -------------------- | ------------------------------------ |
+| `npm ci`             | Install the locked dependency tree   |
+| `npm run dev`        | Start the local Vite server          |
+| `npm run lint`       | Run ESLint                           |
+| `npm run typecheck`  | Check TypeScript                     |
+| `npm test`           | Run Vitest once                      |
+| `npm run test:watch` | Run Vitest in watch mode             |
+| `npm run build`      | Type-check and build the application |
+| `npm run preview`    | Serve the production build locally   |
+| `npm run test:e2e`   | Run the Playwright Chromium suite    |
 
 Before the first browser test, run `npx playwright install chromium`. On Linux, use `npx playwright install --with-deps chromium` if the browser system dependencies are missing. GitHub Actions runs the static checks, unit tests, and build in one job and the Chromium suite in a separate job.
 

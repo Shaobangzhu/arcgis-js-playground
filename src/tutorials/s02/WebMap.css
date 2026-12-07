@@ -1,0 +1,13 @@
+.s02-map-container {
+    width: 100%;
+    height: clamp(360px, 70vh, 800px);
+    overflow: hidden;
+    border: 1px solid #d5dde7;
+    border-radius: 8px;
+}
+
+.s02-map-container arcgis-map {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
