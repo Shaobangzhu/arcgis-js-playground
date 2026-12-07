@@ -6,7 +6,7 @@ The Vite entry point, [`src/main.tsx`](../src/main.tsx), creates a React Router 
 
 [`learningModules.ts`](../src/data/learningModules.ts) defines the stable module identifiers, display titles, and selected tutorial IDs. TypeScript derives the module and tutorial ID types from this file. The planned denominator is the sum of the selected IDs.
 
-[`tutorialRegistry.ts`](../src/data/tutorialRegistry.ts) records completed, owner-approved tutorials with an ID, title, description, module, official source URL, and loader. Registry validation rejects duplicate IDs and IDs outside their assigned module. The production registry currently has zero entries.
+[`tutorialRegistry.ts`](../src/data/tutorialRegistry.ts) records completed, owner-approved tutorials with an ID, title, description, module, official source URL, and loader. Registry validation rejects duplicate IDs and IDs outside their assigned module. The production registry currently has one entries.
 
 ## Dashboard and routing
 

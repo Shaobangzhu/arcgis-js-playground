@@ -1,5 +1,9 @@
 import type { ComponentType } from "react";
-import { learningModules, type LearningModuleId, type TutorialId } from "./learningModules";
+import {
+  learningModules,
+  type LearningModuleId,
+  type TutorialId,
+} from "./learningModules";
 
 export type Tutorial = {
   id: TutorialId;
@@ -10,7 +14,18 @@ export type Tutorial = {
   load: () => Promise<{ default: ComponentType }>;
 };
 
-export const tutorialRegistry: readonly Tutorial[] = [];
+export const tutorialRegistry: readonly Tutorial[] = [
+  {
+    id: "S02",
+    title: "Display a web map",
+    description:
+      "Display an ArcGIS Online web map with zoom controls, a legend, and interactive feature pop-ups.",
+    module: "maps-components-portal",
+    sourceUrl:
+      "https://developers.arcgis.com/javascript/latest/tutorials/display-a-web-map/",
+    load: () => import("../tutorials/s02/Tutorial"),
+  },
+];
 
 export function tutorialPath(id: TutorialId) {
   return `/tutorials/${id.toLowerCase()}`;
@@ -26,7 +41,9 @@ export function validateTutorialRegistry(tutorials: readonly Tutorial[]) {
 
     const module = learningModules.find(({ id }) => id === tutorial.module);
     if (!module?.tutorialIds.some((id) => id === tutorial.id)) {
-      throw new Error(`Tutorial ${tutorial.id} is outside module ${tutorial.module}.`);
+      throw new Error(
+        `Tutorial ${tutorial.id} is outside module ${tutorial.module}.`,
+      );
     }
 
     ids.add(tutorial.id);
