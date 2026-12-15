@@ -4,7 +4,7 @@ A personal, hands-on playground for the ArcGIS Maps SDK for JavaScript Associate
 
 ## Learning progress
 
-**1 of 23 tutorials implemented.** The homepage shows progress from the tutorial registry.
+**2 of 23 tutorials implemented.** The homepage shows progress from the tutorial registry.
 
 | Learning module                 | Planned |
 | ------------------------------- | ------: |
@@ -15,6 +15,13 @@ A personal, hands-on playground for the ArcGIS Maps SDK for JavaScript Associate
 | Business Analyst                |       3 |
 
 See the [learning roadmap](docs/learning-roadmap.md) for the selected IDs.
+
+### Implemented tutorials
+
+| ID  | Tutorial                     | Learning notes                       |
+| --- | ---------------------------- | ------------------------------------ |
+| S02 | Display a web map            | [Notes](src/tutorials/s02/README.md) |
+| S03 | Using a View with components | [Notes](src/tutorials/s03/README.md) |
 
 ## Technology
 

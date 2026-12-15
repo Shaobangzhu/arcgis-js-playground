@@ -6,7 +6,7 @@ The Vite entry point, [`src/main.tsx`](../src/main.tsx), creates a React Router 
 
 [`learningModules.ts`](../src/data/learningModules.ts) defines the stable module identifiers, display titles, and selected tutorial IDs. TypeScript derives the module and tutorial ID types from this file. The planned denominator is the sum of the selected IDs.
 
-[`tutorialRegistry.ts`](../src/data/tutorialRegistry.ts) records completed, owner-approved tutorials with an ID, title, description, module, official source URL, and loader. Registry validation rejects duplicate IDs and IDs outside their assigned module. The production registry currently has one entries.
+[`tutorialRegistry.ts`](../src/data/tutorialRegistry.ts) records completed, owner-approved tutorials with an ID, title, description, module, official source URL, and loader. Registry validation rejects duplicate IDs and IDs outside their assigned module. The production registry currently has two entries: S02 and S03.
 
 ## Dashboard and routing
 
@@ -14,11 +14,42 @@ The Vite entry point, [`src/main.tsx`](../src/main.tsx), creates a React Router 
 
 Each registered route wraps its loader in `React.lazy`. A matching route starts the dynamic import. Suspense announces the loading state, and the route error element displays a message if the implementation fails to load or render. [`TutorialLayout`](../src/components/TutorialLayout.tsx) supplies the heading, back link, description, source attribution, and a flexible implementation area.
 
+### Explicit GIS loading
+
+S02 and S03 use two levels of lazy loading.
+
+The router loads the tutorial entry point when its route
+is opened. The entry point loads the GIS implementation
+only after explicit user interaction.
+
+React Suspense represents implementation-module loading.
+Tutorial-specific loading indicators represent SDK
+initialization.
+
+This keeps the dashboard and initial tutorial pages
+independent of live GIS services.
+
 ## Ownership of ArcGIS resources
 
 Future tutorials should register the ArcGIS web components they use inside their own implementation modules. Each tutorial owns its layers, watchers, request cancellation, and any SDK objects it explicitly creates. Remove effect-owned handles and listeners, abort outstanding requests when supported, and dispose of resources the tutorial owns when dependencies change or the component unmounts. Follow each web component's lifecycle for resources it manages. [Esri React integration guide](https://developers.arcgis.com/javascript/latest/react/)
 
 The shell and homepage handle navigation and metadata. Sharing ends at the layout and registry because map, scene, and analysis examples may have different lifecycles. Extract common behavior when implemented tutorials demonstrate a concrete reuse case.
+
+S03 demonstrates the separation between application state
+and SDK-managed resources.
+
+React owns the loading, ready, error, and display metadata
+states. The ArcGIS map component manages its internal View,
+WebMap, rendering, and interaction lifecycle.
+
+PortalItem metadata is copied into a lightweight application
+state model instead of storing SDK objects in React state.
+
+Component-owned resources follow the SDK's default automatic
+destruction behavior when the component is removed.
+
+See the [S03 learning notes](../src/tutorials/s03/README.md)
+for the implementation details and validation strategy.
 
 ## SDK and credential policies
 
