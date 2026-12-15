@@ -25,6 +25,17 @@ export const tutorialRegistry: readonly Tutorial[] = [
       "https://developers.arcgis.com/javascript/latest/tutorials/display-a-web-map/",
     load: () => import("../tutorials/s02/Tutorial"),
   },
+
+  {
+    id: "S03",
+    title: "Using a View with components",
+    description:
+      "Build a GIS application using ArcGIS and Calcite components, access WebMap metadata through view events, and display dynamic navigation and loading states.",
+    module: "maps-components-portal",
+    sourceUrl:
+      "https://developers.arcgis.com/javascript/latest/tutorials/using-view-with-components/",
+    load: () => import("../tutorials/s03/Tutorial"),
+  },
 ];
 
 export function tutorialPath(id: TutorialId) {

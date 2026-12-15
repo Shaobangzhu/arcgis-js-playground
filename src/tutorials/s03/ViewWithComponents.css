@@ -1,0 +1,20 @@
+.s03-view-container {
+  position: relative;
+  width: 100%;
+  height: clamp(360px, 70vh, 800px);
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid #d5dde7;
+  border-radius: 8px;
+}
+
+.s03-view-container calcite-shell {
+  width: 100%;
+  height: 100%;
+}
+
+.s03-view-container arcgis-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
